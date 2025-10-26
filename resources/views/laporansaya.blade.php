@@ -4,18 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sahabat Warga</title>
-    <link rel="stylesheet" href="css/styles2.css">
+    <link rel="stylesheet" href="{{ asset('css/styles2.css') }}">
     <link href='https://cdn.boxicons.com/fonts/basic/boxicons.min.css' rel='stylesheet'>
     <link href='https://cdn.boxicons.com/fonts/brands/boxicons-brands.min.css' rel='stylesheet'>
 </head>
 
 <body>
+    @php
+        use Illuminate\Support\Str;
+    @endphp
     <div class="container">
 
         <div class="sidebar">
             <div class="sidebar-header">
                 <div class="logo-container">
-                    <img src="assets/logo.jpg" alt="Sahabat Warga Logo" class="logo">
+                    <img src="{{ asset('assets/logo.jpg') }}" alt="Sahabat Warga Logo" class="logo">
                     <h3 class="site-title">Sahabat Warga</h3>
                 </div>
                 <label for="sidebar-toggle" class="sidebar-toggle-label">
@@ -71,22 +74,28 @@
                         <tr>
                             <th>Nama</th>
                             <th>Email</th>
+                            <th>No. Telp</th>
                             <th>Tanggal Kejadian</th>
                             <th>Waktu Kejadian</th>
-                            <th>Jenis Permasalahan</th>
-                            <th>Status</th>
+                            <th>Deskripsi</th>
                         </tr>
                     </thead>
                     <tbody>
+                        @forelse ($buatlaporan as $laporan)
                         <tr>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>-</td>
-                    </tr>
-                </tbody>
+                            <td>{{ $laporan->nama }}</td>
+                            <td>{{ $laporan->email }}</td>
+                            <td>{{ $laporan->notelp }}</td>
+                            <td>{{ $laporan->date }}</td>
+                            <td>{{ $laporan->time }}</td>
+                            <td>{{ Str::limit($laporan->deskripsi, 100) }}</td>
+                        </tr>
+                        @empty
+                        <tr>
+                            <td colspan="6">Belum ada laporan</td>
+                        </tr>
+                        @endforelse
+                    </tbody>
             </table>
         </div>
     </div>
